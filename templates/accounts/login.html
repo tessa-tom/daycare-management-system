@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="form-wrap"><h1>Welcome back!</h1><p>Log in to your daycare account.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn full">Login</button></form><p>New here? <a href="{% url 'register' %}">Create an account</a></p></section>{% endblock %}

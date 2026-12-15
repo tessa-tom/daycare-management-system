@@ -1,0 +1,5 @@
+{% load static %}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}Little Sprouts Daycare{% endblock %}</title><link rel="stylesheet" href="{% static 'css/style.css' %}"></head>
+<body><header class="nav"><a class="brand" href="{% url 'home' %}">🌼 Little Sprouts</a><nav><a href="{% url 'home' %}">Home</a>{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'child_list' %}">Children</a><a href="{% url 'attendance_list' %}">Attendance</a><form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="navbtn">Logout</button></form>{% else %}<a href="{% url 'login' %}">Login</a><a class="nav-cta" href="{% url 'register' %}">Register</a>{% endif %}</nav></header>
+{% if messages %}<div class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main><footer>Little Sprouts Daycare · Growing, learning and smiling every day</footer></body></html>
